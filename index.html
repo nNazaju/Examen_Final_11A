@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Examen Final — Grado 11 — Tecnología e Informática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E111A; --panel:#161A26; --panel-2:#1D2231; --line:#2A3042;
+    --text:#F2EFE9; --dim:#9AA1B4;
+    --html:#FF6B4A; --css:#4C7DFF; --js:#FFC94C;
+    --green:#4ADE80; --red:#FF6B6B; --wa:#25D366;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+  code{font-family:'JetBrains Mono',monospace;}
+  ::selection{background:var(--js); color:#10131C;}
+
+  .browser-chrome{background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50;}
+  .chrome-top{display:flex; align-items:center; gap:14px; padding:10px 18px;}
+  .dots{display:flex; gap:6px;}
+  .dots span{width:11px;height:11px;border-radius:50%;display:block;}
+  .dots span:nth-child(1){background:#FF5F57;} .dots span:nth-child(2){background:#FEBC2E;} .dots span:nth-child(3){background:#28C840;}
+  .addr-bar{flex:1; max-width:560px; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:6px 16px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--dim); display:flex; align-items:center; gap:8px;}
+  .lockicon{color:var(--green); flex:none;}
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 22px 60px;}
+
+  .hero{padding:56px 0 30px; text-align:center;}
+  .hero .kicker{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--dim); text-transform:uppercase; letter-spacing:.12em; margin-bottom:14px;}
+  .hero h1{font-size:clamp(28px,5vw,42px); font-weight:700; margin:0 0 12px; line-height:1.1;}
+  .hero p{color:#D8D5CC; max-width:52ch; margin:0 auto;}
+  .badge-row{display:flex; gap:9px; flex-wrap:wrap; justify-content:center; margin-top:24px;}
+  .badge{font-family:'JetBrains Mono',monospace; font-size:11.5px; border:1px solid var(--line); border-radius:999px; padding:6px 12px; color:var(--dim);}
+  .badge.warn{color:var(--red); border-color:var(--red);}
+
+  .topics{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; justify-content:center;}
+  .topic-chip{background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px 16px; font-size:13px; display:flex; align-items:center; gap:8px;}
+
+  .gate{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:32px; margin:34px auto 0; max-width:460px;}
+  .gate h3{margin:0 0 8px; font-size:19px;}
+  .gate > p{font-size:13.5px; color:var(--dim); margin:0 0 20px;}
+  .gate label{display:block; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em;}
+  .gate input{width:100%; padding:11px 13px; margin-bottom:16px; background:#0B0D14; border:1px solid var(--line); border-radius:8px; color:var(--text); font-size:14px;}
+  .gate input:focus{outline:2px solid var(--js); border-color:transparent;}
+  .gate select{width:100%; padding:11px 13px; margin-bottom:16px; background:#0B0D14; border:1px solid var(--line); border-radius:8px; color:var(--text); font-size:14px; font-family:'Inter',sans-serif; appearance:none; -webkit-appearance:none;}
+  .gate select:focus{outline:2px solid var(--js); border-color:transparent;}
+  .gate select:invalid{color:var(--dim);}
+  .btn{background:var(--js); color:#10131C; border:none; border-radius:999px; padding:13px 24px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14.5px; cursor:pointer; width:100%; transition:.15s;}
+  .btn:hover{filter:brightness(1.08);}
+  .btn:disabled{opacity:.4; cursor:not-allowed;}
+  .btn-outline{background:none; border:1px solid var(--line); color:var(--text); width:auto;}
+  .btn-wa{background:var(--wa); color:#062E13; width:auto; display:inline-flex; align-items:center; gap:8px; text-decoration:none; padding:12px 20px;}
+  .rules{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);}
+  .rules li{font-size:12.5px; color:var(--dim); margin-bottom:7px; list-style:none; display:flex; gap:8px;}
+  .rules li::before{content:"🔒"; flex:none;}
+
+  .exam-wrap{display:none; margin-top:30px;}
+  .exam-wrap.active{display:block;}
+  .run-bar{display:flex; justify-content:space-between; align-items:center; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:13px 18px; margin-bottom:18px; font-family:'JetBrains Mono',monospace; font-size:13px; flex-wrap:wrap; gap:8px;}
+  .timer{color:var(--js); font-weight:700; font-size:16px;}
+  .timer.low{color:var(--red);}
+  .warn-banner{display:none; background:rgba(255,107,107,.12); border:1px solid var(--red); color:#FFC9C9; border-radius:10px; padding:12px 15px; font-size:13px; margin-bottom:16px;}
+
+  .q-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; display:none;}
+  .q-card.show{display:block;}
+  .q-card .q-index{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--dim); margin-bottom:10px;}
+  .q-card h4{margin:0 0 18px; font-size:17px; font-weight:500;}
+  .opt{display:block; width:100%; text-align:left; background:var(--panel-2); border:1px solid var(--line); border-radius:9px; padding:13px 15px; margin-bottom:9px; color:var(--text); font-size:14.5px; cursor:pointer; transition:.12s;}
+  .opt:hover{border-color:var(--js);}
+  .opt.picked{border-color:var(--js); background:rgba(255,201,76,.08);}
+  .q-nav{display:flex; justify-content:space-between; margin-top:18px;}
+
+  .result-box{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:36px 28px; text-align:center; display:none;}
+  .result-box .score{font-family:'Space Grotesk',sans-serif; font-size:48px; font-weight:700; color:var(--js);}
+  .result-box .nota{font-family:'JetBrains Mono',monospace; font-size:16px; color:var(--dim); margin-top:6px;}
+  .review-item{text-align:left; border-top:1px solid var(--line); padding:14px 0; font-size:13.5px;}
+  .review-item .r-q{margin-bottom:4px;}
+  .review-item .ok{color:var(--green);} .review-item .bad{color:var(--red);}
+  .result-actions{margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .locked-note{margin-top:20px; font-size:12.5px; color:var(--dim); border-top:1px dashed var(--line); padding-top:16px;}
+  .reset-row{margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .reset-row input{max-width:170px; padding:9px 12px; background:#0B0D14; border:1px solid var(--line); border-radius:8px; color:var(--text); font-family:'JetBrains Mono',monospace; font-size:12px;}
+
+  .used-box{display:none; background:var(--panel); border:1px solid var(--red); border-radius:var(--radius); padding:30px; text-align:center; margin-top:34px; max-width:460px; margin-left:auto; margin-right:auto;}
+  .used-box h3{color:var(--red); margin:0 0 8px;}
+
+  footer{text-align:center; color:var(--dim); font-size:12px; padding:30px 0 10px;}
+  .no-select{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+
+  .ios-note{display:none; background:rgba(255,201,76,.08); border:1px solid var(--js); border-radius:10px; padding:14px 16px; margin-top:16px; font-size:12.5px; color:var(--text); text-align:left;}
+  .ios-note strong{color:var(--js);}
+  .ios-note ol{margin:8px 0 0; padding-left:18px;}
+  .ios-note li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<div class="browser-chrome">
+  <div class="chrome-top">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <div class="addr-bar">
+      <svg class="lockicon" width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.6"/></svg>
+      examen-final-grado11 · sesión protegida
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">Tecnología e Informática · Evaluación sumativa · Grado 11A</div>
+    <h1>Examen Final</h1>
+    <p>Cierra las dos unidades trabajadas en clase: <strong>¿Qué es Internet?</strong> y <strong>Introducción al Desarrollo Web</strong>. Léelo con calma: solo tienes una oportunidad.</p>
+    <div class="badge-row">
+      <span class="badge">📝 20 preguntas · tipo test</span>
+      <span class="badge">⏱ 20 minutos</span>
+      <span class="badge warn">🚫 intento único — sin repetición</span>
+      <span class="badge">📲 la nota se envía al docente por WhatsApp</span>
+      <span class="badge">🍏 con instrucciones especiales para iPhone/iPad</span>
+    </div>
+    <div class="topics">
+      <div class="topic-chip">🌐 Internet, WWW, componentes de la red</div>
+      <div class="topic-chip">💻 HTML, CSS, JavaScript, cliente-servidor</div>
+    </div>
+  </div>
+
+  <div class="gate" id="gate">
+    <h3>Identifícate para comenzar</h3>
+    <p>Una vez que presiones "Comenzar examen" quedará registrado tu único intento. No hay botón de reintentar.</p>
+    <label for="ex-name">Nombre completo</label>
+    <select id="ex-name">
+      <option value="" selected disabled>Selecciona tu nombre en la lista…</option>
+      <option value="ANGULO QUIÑONES ASTRID YARITZA">ANGULO QUIÑONES ASTRID YARITZA</option>
+      <option value="CASTILLO RODRIGUEZ JASBLEIDY MICHEL">CASTILLO RODRIGUEZ JASBLEIDY MICHEL</option>
+      <option value="CUENU CABEZAS YILER ALFREDO">CUENU CABEZAS YILER ALFREDO</option>
+      <option value="CUENU CUERO JULIANA">CUENU CUERO JULIANA</option>
+      <option value="ESTUPIÑAN CEBALLO LAURA ISABEL">ESTUPIÑAN CEBALLO LAURA ISABEL</option>
+      <option value="GRANJA RIVERA YANIER FABIAN">GRANJA RIVERA YANIER FABIAN</option>
+      <option value="PADILLAS QUIÑONES KAROL ALEIDA">PADILLAS QUIÑONES KAROL ALEIDA</option>
+      <option value="PALMA CHAMORRO CARMEN DAYANA">PALMA CHAMORRO CARMEN DAYANA</option>
+      <option value="PORTOCARRERO SATIZABAL JHONATAN ANDRES">PORTOCARRERO SATIZABAL JHONATAN ANDRES</option>
+      <option value="QUIÑONES MONTAÑO CRISTAL VALERIA">QUIÑONES MONTAÑO CRISTAL VALERIA</option>
+      <option value="RODRIGUEZ GUAPI NILSON JAVIER">RODRIGUEZ GUAPI NILSON JAVIER</option>
+      <option value="ROMERO ESTACIO JUAN DAVID">ROMERO ESTACIO JUAN DAVID</option>
+      <option value="SEGURA GARCIA CRISTIAN ANDRE">SEGURA GARCIA CRISTIAN ANDRE</option>
+      <option value="SEGURA VALENCIA YULEISY MATILDE">SEGURA VALENCIA YULEISY MATILDE</option>
+      <option value="SEVILLANO IBARRA DALY YULIETH">SEVILLANO IBARRA DALY YULIETH</option>
+      <option value="SEVILLANO PRECIADO KAREN DAYANA">SEVILLANO PRECIADO KAREN DAYANA</option>
+      <option value="SINISTERRA ANGULO ANALIA">SINISTERRA ANGULO ANALIA</option>
+      <option value="SINISTERRA ESTACIO JERRY JOEL">SINISTERRA ESTACIO JERRY JOEL</option>
+      <option value="SINISTERRA GRUESO ALINA NIKOL">SINISTERRA GRUESO ALINA NIKOL</option>
+      <option value="VALENCIA CORTES MAILIN YURANI">VALENCIA CORTES MAILIN YURANI</option>
+      <option value="ZAMBRANO NAZARENO ORLIN JAVIER">ZAMBRANO NAZARENO ORLIN JAVIER</option>
+      <option value="__otro__">Otro / mi nombre no aparece en la lista</option>
+    </select>
+    <input id="ex-name-other" type="text" autocomplete="off" placeholder="Escribe tu nombre completo" style="display:none;">
+    <input id="ex-otro-code" type="password" autocomplete="off" placeholder="Código del docente para habilitar" style="display:none;">
+    <div id="ex-otro-note" style="display:none; font-size:12px; color:var(--dim); margin:-10px 0 16px;">🔒 Esta opción solo se habilita con el código que tiene el/la docente.</div>
+    <label for="ex-grade">Grado / curso</label>
+    <input id="ex-grade" type="text" value="11A" readonly style="background:#141822; color:var(--dim); cursor:not-allowed;">
+    <button class="btn" id="ex-enter" disabled>Comenzar examen (intento único)</button>
+    <ul class="rules">
+      <li>Se abrirá en pantalla completa y no podrás copiar, cortar ni pegar texto.</li>
+      <li>El navegador te avisará si intentas cerrar o recargar la página.</li>
+      <li>Si cambias de pestaña o sales de pantalla completa, tus respuestas se borran y las preguntas se reordenan — el cronómetro sigue corriendo.</li>
+      <li>El orden de las preguntas y las opciones cambia cada vez que abres el examen.</li>
+      <li>Al terminar, tu nota (escala MEN 1.0–5.0) se envía sola por WhatsApp al docente.</li>
+    </ul>
+    <div class="ios-note" id="ios-note">
+      📱 <strong>Detectamos que estás en iPhone/iPad.</strong> Safari no permite forzar la pantalla completa, así que antes de empezar:
+      <ol>
+        <li>Toca el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba).</li>
+        <li>Elige <strong>"Añadir a pantalla de inicio"</strong>.</li>
+        <li>Cierra Safari y abre el examen desde el ícono nuevo — se verá sin barra de direcciones, como una app.</li>
+      </ol>
+      El resto de las medidas (borrar respuestas al cambiar de app, bloqueo de copiar/pegar, aviso al salir) sí funcionan igual que en cualquier otro dispositivo.
+    </div>
+  </div>
+
+  <div class="used-box" id="used-box">
+    <h3>⛔ Este examen ya fue presentado</h3>
+    <p>En este navegador ya se registró un intento para este examen. Si necesitas repetirlo por una falla técnica, pide a tu docente el código de reinicio.</p>
+    <div class="reset-row">
+      <input id="used-reset-code" placeholder="código docente">
+      <button class="btn-outline btn" style="width:auto;" id="used-reset-btn">Desbloquear (solo docente)</button>
+    </div>
+  </div>
+
+  <div class="exam-wrap no-select" id="exam-wrap">
+    <div class="run-bar">
+      <span id="exam-who"></span>
+      <span>Pregunta <span id="q-current">1</span>/<span id="q-total">20</span></span>
+      <span class="timer" id="exam-timer">20:00</span>
+    </div>
+    <div class="warn-banner" id="warn-banner">⚠️ Se detectó un cambio de pestaña o salida de pantalla completa. Esto queda registrado.</div>
+    <div id="questions-holder"></div>
+    <div class="q-nav">
+      <button class="btn btn-outline" id="q-prev">← Anterior</button>
+      <button class="btn" id="q-next" style="width:auto;">Siguiente →</button>
+      <button class="btn" id="q-submit" style="width:auto; display:none;">Entregar examen</button>
+    </div>
+  </div>
+
+  <div class="result-box" id="result-box">
+    <div style="font-family:'JetBrains Mono',monospace; color:var(--dim); font-size:12.5px;" id="result-who"></div>
+    <div class="score" id="result-score">0/20</div>
+    <div class="nota" id="result-nota">Nota (escala MEN): 1.0</div>
+    <p id="result-msg"></p>
+    <div class="result-actions">
+      <a class="btn btn-wa" id="wa-btn" target="_blank" rel="noopener">📲 Enviar nota al docente por WhatsApp</a>
+    </div>
+    <div id="result-review" style="margin-top:24px;"></div>
+    <div class="locked-note">
+      🔒 Tu único intento quedó registrado y bloqueado. Este examen no tiene opción de repetirlo desde el navegador del estudiante.
+      <div class="reset-row">
+        <input id="reset-code" placeholder="código docente (uso excepcional)">
+        <button class="btn-outline btn" style="width:auto;" id="reset-btn">Desbloquear (solo docente)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Examen Final · Tecnología e Informática · Grado 11 · Sesión protegida contra copia</footer>
+
+<script>
+/* ====================== CONFIGURACIÓN DEL DOCENTE ====================== */
+const TEACHER_WHATSAPP = "573133735510";
+const TEACHER_CODE = "DOCENTE2026";
+const EXAM_TIME = 20*60; // 20 minutos
+/* ========================================================================= */
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function fmtTime(s){ const m=String(Math.floor(s/60)).padStart(2,'0'); const ss=String(s%60).padStart(2,'0'); return `${m}:${ss}`; }
+function notaMEN(pct){ return (1 + pct*4).toFixed(1); }
+
+/* Detección de iOS/iPadOS (incluye iPads modernos que se reportan como "Macintosh" con pantalla táctil) */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if(isIOS){
+  document.getElementById('ios-note').style.display = 'block';
+}
+
+/* ---------- Banco de preguntas: Internet + Desarrollo Web (20 preguntas, todas tipo test) ---------- */
+const bank = [
+  {q:'¿Cuál definición describe mejor qué es Internet?', opts:[
+    {t:'Una red global de redes de dispositivos interconectados por protocolos comunes.', ok:true},
+    {t:'Un programa que se instala en el computador.', ok:false},
+    {t:'Lo mismo que la World Wide Web.', ok:false},
+    {t:'Un servicio ofrecido únicamente por Google.', ok:false}]},
+  {q:'¿Cuál es la diferencia principal entre Internet y la World Wide Web?', opts:[
+    {t:'Internet es la infraestructura de red; la Web es uno de los servicios que funcionan sobre ella.', ok:true},
+    {t:'Son exactamente lo mismo, solo cambia el nombre.', ok:false},
+    {t:'La Web es más antigua que Internet.', ok:false},
+    {t:'Internet solo sirve para el correo electrónico.', ok:false}]},
+  {q:'¿Cuál afirmación sobre WiFi e Internet es correcta?', opts:[
+    {t:'WiFi es una tecnología para conectarse a Internet de forma inalámbrica; son cosas distintas.', ok:true},
+    {t:'WiFi e Internet son exactamente lo mismo.', ok:false},
+    {t:'Sin WiFi es imposible tener acceso a Internet.', ok:false},
+    {t:'Internet solo existe si hay una red WiFi disponible.', ok:false}]},
+  {q:'¿Qué función cumple un router dentro de una red?', opts:[
+    {t:'Dirige el tráfico de datos entre dispositivos y redes, eligiendo la mejor ruta.', ok:true},
+    {t:'Almacena páginas web de forma permanente.', ok:false},
+    {t:'Convierte una computadora en un servidor.', ok:false},
+    {t:'Crea páginas web automáticamente.', ok:false}]},
+  {q:'¿Qué es un ISP (como Claro o Movistar)?', opts:[
+    {t:'Una empresa que provee acceso a Internet y mantiene la infraestructura de conexión.', ok:true},
+    {t:'Un navegador web.', ok:false},
+    {t:'Un lenguaje de programación.', ok:false},
+    {t:'Un tipo de servidor de videojuegos.', ok:false}]},
+  {q:'¿Qué ocurre con los datos cuando se envían por Internet?', opts:[
+    {t:'Se dividen en paquetes que viajan por rutas distintas y se reensamblan al llegar.', ok:true},
+    {t:'Viajan completos, sin dividirse, por una sola ruta.', ok:false},
+    {t:'Se guardan de forma permanente en el router.', ok:false},
+    {t:'Se convierten automáticamente en código HTML.', ok:false}]},
+  {q:'¿Para qué sirven los protocolos TCP/IP?', opts:[
+    {t:'Son las reglas comunes que permiten que dispositivos de distintos fabricantes se comuniquen entre sí.', ok:true},
+    {t:'Sirven para diseñar el aspecto visual de una página.', ok:false},
+    {t:'Son un tipo de cable de fibra óptica.', ok:false},
+    {t:'Solo los usan los servidores, no los celulares.', ok:false}]},
+  {q:'Un colegio puede entrar sin problema a Google y YouTube, pero un portal específico lleva horas sin cargar. ¿Cuál es la explicación más probable?', opts:[
+    {t:'El servidor de ese portal específico tiene un problema; la conexión a internet del colegio está bien.', ok:true},
+    {t:'El colegio perdió por completo su conexión a internet.', ok:false},
+    {t:'El protocolo TCP/IP dejó de funcionar en todo el mundo.', ok:false},
+    {t:'El router del colegio está roto.', ok:false}]},
+  {q:'En la relación cliente-servidor, ¿qué papel juega tu navegador?', opts:[
+    {t:'Es el cliente: hace la solicitud y muestra la respuesta.', ok:true},
+    {t:'Es el servidor: guarda la información de todas las páginas.', ok:false},
+    {t:'Es el ISP: da el acceso a internet.', ok:false},
+    {t:'Es el router: dirige el tráfico de datos.', ok:false}]},
+  {q:'¿Qué define principalmente el HTML en una página web?', opts:[
+    {t:'La estructura y el contenido de la página.', ok:true},
+    {t:'Los colores y las fuentes.', ok:false},
+    {t:'Lo que ocurre al hacer clic en un botón.', ok:false},
+    {t:'La velocidad de conexión del servidor.', ok:false}]},
+  {q:'¿Qué tecnología usarías para cambiar el color de fondo o el tamaño de un botón?', opts:[
+    {t:'CSS', ok:true},{t:'HTML', ok:false},{t:'Un ISP', ok:false},{t:'TCP/IP', ok:false}]},
+  {q:'¿Qué tecnología permite que un contador aumente cada vez que se hace clic en un botón?', opts:[
+    {t:'JavaScript', ok:true},{t:'CSS', ok:false},{t:'HTML', ok:false},{t:'Un router', ok:false}]},
+  {q:'¿Qué es una URL?', opts:[
+    {t:'La dirección única de un recurso en la web.', ok:true},
+    {t:'Un programa para navegar en internet.', ok:false},
+    {t:'Un componente físico de la red.', ok:false},
+    {t:'Un protocolo de comunicación entre routers.', ok:false}]},
+  {q:'¿Qué es el frontend de una página web?', opts:[
+    {t:'Todo lo que el usuario ve e interactúa directamente en el navegador.', ok:true},
+    {t:'Los servidores y bases de datos que nadie ve.', ok:false},
+    {t:'El cableado físico de internet.', ok:false},
+    {t:'El protocolo TCP/IP.', ok:false}]},
+  {q:'Si visitas una página que no existe, ¿qué código de error podrías ver?', opts:[
+    {t:'404', ok:true},{t:'200', ok:false},{t:'TCP', ok:false},{t:'WiFi', ok:false}]},
+  {q:'Con lo visto en las dos unidades, ¿cuál resume mejor la relación entre Internet y el desarrollo web?', opts:[
+    {t:'Internet es la infraestructura que transporta los datos; el desarrollo web (HTML, CSS, JS) construye lo que viaja por ella como páginas.', ok:true},
+    {t:'El desarrollo web crea la infraestructura física de cables y routers.', ok:false},
+    {t:'Internet solo existe para mostrar páginas web, nada más.', ok:false},
+    {t:'HTML, CSS y JS son protocolos de red, iguales a TCP/IP.', ok:false}]},
+  {q:'¿Qué diferencia hay entre frontend y backend?', opts:[
+    {t:'Frontend es lo que ve el usuario; backend es la lógica y los datos que funcionan detrás de escena.', ok:true},
+    {t:'Son sinónimos, no hay ninguna diferencia.', ok:false},
+    {t:'Backend es el diseño visual de la página.', ok:false},
+    {t:'Frontend son los servidores de la empresa.', ok:false}]},
+  {q:'¿Qué es una etiqueta (tag) en HTML?', opts:[
+    {t:'Una palabra entre los signos < y > que marca un elemento, como <p> o <img>.', ok:true},
+    {t:'Un archivo de estilos CSS.', ok:false},
+    {t:'Un protocolo de red.', ok:false},
+    {t:'Un tipo de servidor.', ok:false}]},
+  {q:'Además de la Web, ¿qué otros servicios viajan por Internet?', opts:[
+    {t:'Correo electrónico, videollamadas y mensajería como WhatsApp.', ok:true},
+    {t:'Solo páginas web que usan HTTP.', ok:false},
+    {t:'Únicamente juegos de consola sin conexión.', ok:false},
+    {t:'Nada, Internet solo transporta páginas web.', ok:false}]},
+  {q:'¿Cuál es la función principal de un navegador como Chrome o Firefox?', opts:[
+    {t:'Solicitar y mostrar las páginas web al usuario.', ok:true},
+    {t:'Almacenar la base de datos del servidor.', ok:false},
+    {t:'Dirigir el tráfico entre routers.', ok:false},
+    {t:'Traducir HTML a CSS automáticamente.', ok:false}]}
+];
+
+let examQuestions = [];
+let currentQ = 0;
+let answers = [];
+let timeLeft = EXAM_TIME;
+let timerInterval = null;
+let submitted = false;
+let examActive = false;
+let attemptUsed = false;
+
+const exName = document.getElementById('ex-name');
+const exNameOther = document.getElementById('ex-name-other');
+const exOtroCode = document.getElementById('ex-otro-code');
+const exOtroNote = document.getElementById('ex-otro-note');
+const exGrade = document.getElementById('ex-grade');
+const exEnter = document.getElementById('ex-enter');
+exNameOther.addEventListener('paste', e=>e.preventDefault());
+
+function getSelectedName(){
+  if(exName.value === '__otro__') return exNameOther.value.trim();
+  return exName.value;
+}
+function otroAutorizado(){
+  return exName.value !== '__otro__' || exOtroCode.value === TEACHER_CODE;
+}
+exName.addEventListener('change', ()=>{
+  const esOtro = exName.value === '__otro__';
+  exNameOther.style.display = esOtro ? 'block' : 'none';
+  exOtroCode.style.display = esOtro ? 'block' : 'none';
+  exOtroNote.style.display = esOtro ? 'block' : 'none';
+  if(!esOtro){ exNameOther.value=''; exOtroCode.value=''; }
+  checkGate();
+});
+exNameOther.addEventListener('input', checkGate);
+exOtroCode.addEventListener('input', checkGate);
+function checkGate(){ exEnter.disabled = !(getSelectedName() && exGrade.value.trim() && otroAutorizado()) || attemptUsed; }
+exGrade.addEventListener('input', checkGate);
+
+function buildWALink(nombre, grado, correctas, total, nota){
+  const pct = Math.round((correctas/total)*100);
+  const msg = `📋 Reporte automático — Examen Final (Grado 11)%0A`+
+    `Unidades: Internet + Introducción al Desarrollo Web%0A`+
+    `Estudiante: ${encodeURIComponent(nombre)}%0A`+
+    `Grado: ${encodeURIComponent(grado)}%0A`+
+    `Resultado: ${correctas}/${total} (${pct}%25)%0A`+
+    `Nota (escala MEN 1.0–5.0): ${nota}%0A`+
+    `Fecha: ${encodeURIComponent(new Date().toLocaleString('es-CO'))}`;
+  return `https://wa.me/${TEACHER_WHATSAPP}?text=${msg}`;
+}
+function warnIfTeacherNumberMissing(link){
+  if(!TEACHER_WHATSAPP || TEACHER_WHATSAPP.length < 10){
+    alert("Falta configurar el número de WhatsApp del docente ('TEACHER_WHATSAPP' en el código).");
+    return;
+  }
+  window.open(link, '_blank');
+}
+
+function lockAgainstCopy(container){
+  ['copy','cut','contextmenu'].forEach(evt=>container.addEventListener(evt, e=>e.preventDefault()));
+}
+
+/* Bloquea atajos comunes para abrir herramientas de desarrollador / ver código / imprimir mientras el examen está activo */
+document.addEventListener('keydown', (e)=>{
+  if(!examActive) return;
+  const k = e.key ? e.key.toLowerCase() : '';
+  const blockCombo =
+    e.key === 'F12' ||
+    (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(k)) ||
+    (e.ctrlKey && ['u','s','p'].includes(k)) ||
+    (e.metaKey && e.altKey && k === 'i');
+  if(blockCombo){ e.preventDefault(); e.stopPropagation(); }
+});
+
+exEnter.addEventListener('click', startExam);
+
+function startExam(){
+  if(attemptUsed) return;
+  attemptUsed = true;
+  submitted = false;
+  examActive = true;
+  document.getElementById('gate').style.display='none';
+  document.getElementById('warn-banner').style.display='none';
+  document.getElementById('warn-banner').textContent = '⚠️ Se detectó un cambio de pestaña o salida de pantalla completa. Esto queda registrado.';
+
+  const ew = document.getElementById('exam-wrap');
+  ew.classList.add('active');
+  lockAgainstCopy(ew);
+  document.getElementById('exam-who').textContent = `${getSelectedName()} · ${exGrade.value.trim()}`;
+
+  const el = document.documentElement;
+  if(!isIOS && el.requestFullscreen){ el.requestFullscreen().catch(()=>{}); }
+
+  examQuestions = shuffle(bank).map(q=>({q:q.q, opts:shuffle(q.opts)}));
+  answers = new Array(examQuestions.length).fill(null);
+  currentQ = 0; timeLeft = EXAM_TIME;
+
+  renderQuestions();
+  document.getElementById('q-total').textContent = examQuestions.length;
+  showQ(0);
+
+  document.getElementById('exam-timer').classList.remove('low');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    const t = document.getElementById('exam-timer');
+    t.textContent = fmtTime(timeLeft);
+    if(timeLeft<=60) t.classList.add('low');
+    if(timeLeft<=0){ clearInterval(timerInterval); finishExam(); }
+  },1000);
+}
+
+function renderQuestions(){
+  const holder = document.getElementById('questions-holder');
+  holder.innerHTML='';
+  examQuestions.forEach((qq, qi)=>{
+    const card = document.createElement('div');
+    card.className='q-card'+(qi===0?' show':'');
+    card.dataset.index = qi;
+    const optsHtml = qq.opts.map((o,oi)=>`<button class="opt" data-oi="${oi}">${o.t}</button>`).join('');
+    card.innerHTML = `<div class="q-index">Pregunta ${qi+1}</div><h4>${qq.q}</h4><div class="opts-holder">${optsHtml}</div>`;
+    holder.appendChild(card);
+  });
+  document.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const card = btn.closest('.q-card');
+      const qi = +card.dataset.index;
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('picked'));
+      btn.classList.add('picked');
+      answers[qi] = +btn.dataset.oi;
+    });
+  });
+}
+
+function showQ(i){
+  document.querySelectorAll('.q-card').forEach(c=>c.classList.remove('show'));
+  document.querySelector(`.q-card[data-index="${i}"]`).classList.add('show');
+  document.getElementById('q-current').textContent = i+1;
+  updateNav();
+}
+function updateNav(){
+  document.getElementById('q-prev').style.visibility = currentQ===0 ? 'hidden':'visible';
+  const isLast = currentQ === examQuestions.length-1;
+  document.getElementById('q-next').style.display = isLast ? 'none':'inline-block';
+  document.getElementById('q-submit').style.display = isLast ? 'inline-block':'none';
+}
+document.getElementById('q-prev').addEventListener('click', ()=>{ if(currentQ>0){ currentQ--; showQ(currentQ);} });
+document.getElementById('q-next').addEventListener('click', ()=>{ if(currentQ<examQuestions.length-1){ currentQ++; showQ(currentQ);} });
+document.getElementById('q-submit').addEventListener('click', finishExam);
+
+/* Advertencia nativa del navegador al intentar cerrar/recargar mientras el examen está activo */
+window.addEventListener('beforeunload', (e)=>{
+  if(examActive && !submitted){ e.preventDefault(); e.returnValue=''; }
+});
+
+function wipeProgressOnReturn(){
+  if(!examActive || submitted) return;
+  document.getElementById('warn-banner').style.display='block';
+  document.getElementById('warn-banner').textContent =
+    '⚠️ Saliste del examen (cambio de pestaña o de pantalla completa). Tus respuestas se borraron y las preguntas se reordenaron. El tiempo no se detuvo.';
+  examQuestions = shuffle(examQuestions.map(q=>({q:q.q, opts:shuffle(q.opts)})));
+  answers = new Array(examQuestions.length).fill(null);
+  currentQ = 0;
+  renderQuestions();
+  showQ(0);
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden && examActive && !submitted){
+    document.getElementById('warn-banner').style.display='block';
+  } else if(!document.hidden){
+    wipeProgressOnReturn();
+  }
+});
+document.addEventListener('fullscreenchange', ()=>{
+  if(!document.fullscreenElement && examActive && !submitted){
+    document.getElementById('warn-banner').style.display='block';
+    wipeProgressOnReturn();
+  }
+});
+
+function finishExam(){
+  if(submitted) return;
+  submitted = true;
+  examActive = false;
+  clearInterval(timerInterval);
+  if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen().catch(()=>{}); }
+
+  document.getElementById('exam-wrap').classList.remove('active');
+  document.getElementById('exam-wrap').style.display='none';
+
+  let score = 0;
+  const reviewEl = document.getElementById('result-review');
+  reviewEl.innerHTML='';
+  examQuestions.forEach((qq, qi)=>{
+    const picked = answers[qi];
+    const correctIdx = qq.opts.findIndex(o=>o.ok);
+    const isOk = picked === correctIdx;
+    if(isOk) score++;
+    const row = document.createElement('div');
+    row.className='review-item';
+    row.innerHTML = `<div class="r-q">${qi+1}. ${qq.q}</div>
+      <div class="${isOk?'ok':'bad'}">${isOk? '✔ Correcta' : '✘ Tu respuesta: '+(picked!==null? qq.opts[picked].t : '— sin responder')}</div>
+      ${!isOk? `<div class="ok">Respuesta correcta: ${qq.opts[correctIdx].t}</div>` : ''}`;
+    reviewEl.appendChild(row);
+  });
+
+  const total = examQuestions.length;
+  const pct = score/total;
+  const nota = notaMEN(pct);
+  document.getElementById('result-who').textContent = `${getSelectedName()} · ${exGrade.value.trim()}`;
+  document.getElementById('result-score').textContent = `${score}/${total}`;
+  document.getElementById('result-nota').textContent = `Nota (escala MEN): ${nota}`;
+  document.getElementById('result-msg').textContent =
+    pct>=0.8 ? '¡Excelente dominio de las dos unidades!' :
+    pct>=0.5 ? 'Aprobado. Revisa los conceptos marcados en rojo.' :
+    'Necesitas repasar ambas unidades con tu docente.';
+
+  const waLink = buildWALink(getSelectedName(), exGrade.value.trim(), score, total, nota);
+  const waBtn = document.getElementById('wa-btn');
+  waBtn.href = waLink;
+  waBtn.onclick = (e)=>{ e.preventDefault(); warnIfTeacherNumberMissing(waLink); };
+  // Envío automático al cerrar el examen (el botón de arriba queda como respaldo manual
+  // por si el navegador bloquea la ventana emergente).
+  warnIfTeacherNumberMissing(waLink);
+
+  document.getElementById('result-box').style.display='block';
+}
+
+document.getElementById('reset-btn').addEventListener('click', ()=>attemptTeacherReset('reset-code'));
+document.getElementById('used-reset-btn').addEventListener('click', ()=>attemptTeacherReset('used-reset-code'));
+function attemptTeacherReset(inputId){
+  const inp = document.getElementById(inputId);
+  if(inp.value.trim() === TEACHER_CODE){
+    attemptUsed = false; submitted = false;
+    document.getElementById('result-box').style.display='none';
+    document.getElementById('used-box').style.display='none';
+    document.getElementById('warn-banner').style.display='none';
+    document.getElementById('exam-wrap').style.display='';
+    document.getElementById('gate').style.display='block';
+    document.getElementById('exam-timer').classList.remove('low');
+    exName.value=''; exNameOther.value=''; exNameOther.style.display='none';
+    exOtroCode.value=''; exOtroCode.style.display='none'; exOtroNote.style.display='none';
+    checkGate();
+    inp.value='';
+  } else {
+    inp.style.borderColor = 'var(--red)';
+    setTimeout(()=>inp.style.borderColor='var(--line)', 900);
+  }
+}
+</script>
+</body>
+</html>
